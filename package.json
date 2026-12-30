@@ -49,26 +49,26 @@
     "lint": "eslint .",
     "build": "peggy --format es lib/abnfp.peggy",
     "pretest": "npm run build",
-    "test": "ava",
+    "test": "node --test test/*.test.js",
     "precoverage": "npm run build",
-    "coverage": "c8 ava",
+    "coverage": "c8 npm run test",
     "ci": "npm run coverage && npm run lint"
   },
   "dependencies": {
-    "commander": "^15.0.0",
+    "commander": "^15.1.0",
     "peggy": "^5.1.1"
   },
   "devDependencies": {
+    "@cto.af/ncurc": "^0.0.4",
     "@peggyjs/coverage": "^2.0.6",
-    "@peggyjs/eslint-config": "^6.0.16",
-    "@typescript-eslint/eslint-plugin": "^8.71.2",
-    "@typescript-eslint/parser": "^8.71.2",
-    "ava": "^8.1.0",
-    "eslint": "^10.12.0",
+    "@peggyjs/eslint-config": "^6.0.21",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "eslint": "^10.17.0",
     "superc8": "^12.7.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
-  "packageManager": "pnpm@12.13.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=20"
   }

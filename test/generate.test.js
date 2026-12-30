@@ -1,10 +1,10 @@
 import * as abnf from "../lib/abnf.js";
-import test from "ava";
+import { test } from "node:test";
 
 function snapPeggy(t, str, opts) {
   try {
     const rules = abnf.parseString(str, "snapPeggy").toFormat(opts);
-    t.snapshot(rules, str);
+    t.assert.snapshot(rules);
   } catch (e) {
     if (e.format) {
       console.log(e.format([{ source: "snapPeggy", text: str }]));
@@ -118,7 +118,7 @@ test("opts", t => {
 
 test("generate failures", t => {
   const rules = abnf.parseString("start = foo");
-  t.throws(() => rules.toFormat());
+  t.assert.throws(() => rules.toFormat());
 });
 
 test("pest", t => {
