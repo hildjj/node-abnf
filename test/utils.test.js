@@ -1,6 +1,6 @@
 import * as stream from "stream";
 import { readStream } from "../lib/utils.js";
-import test from "ava";
+import { test } from "node:test";
 
 test("readStream", async t => {
   const r = new stream.Readable({
@@ -10,5 +10,5 @@ test("readStream", async t => {
       this.push(null);
     },
   });
-  t.is(await readStream(r), "foo = %x20\n");
+  t.assert.strictEqual(await readStream(r), "foo = %x20\n");
 });

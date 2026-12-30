@@ -1,0 +1,175 @@
+exports[`alternate equals 1`] = `
+"foo\\n  = \\"a\\"i\\n  / \\"b\\"i\\n\\n"
+`;
+
+exports[`alternates 1`] = `
+"start\\n  = (\\"\`\\" / \\"a\\") \\"b\\"\\n\\n"
+`;
+
+exports[`concatenation 1`] = `
+"start\\n  = \\"\`\\" \\"a\\"\\n\\n"
+`;
+
+exports[`concatenation 2`] = `
+"start\\n  = (\\"\`\\" \\"a\\")\\n\\n"
+`;
+
+exports[`empty 1`] = `
+""
+`;
+
+exports[`empty 2`] = `
+""
+`;
+
+exports[`empty 3`] = `
+""
+`;
+
+exports[`escapes 1`] = `
+"start\\n  = \\"\\\\\\"\\\\\\\\\\\\x00\\\\t\\\\n\\\\x0B\\\\r\\\\x19\\"\\n\\n"
+`;
+
+exports[`escapes 2`] = `
+"start\\n  = \\"()\\"\\n\\n"
+`;
+
+exports[`newlines 1`] = `
+"foo\\n  = \\" \\"\\n\\n"
+`;
+
+exports[`newlines 2`] = `
+"foo\\n  = \\" \\"\\n\\n"
+`;
+
+exports[`newlines 3`] = `
+"foo\\n  = \\" \\"\\n\\n"
+`;
+
+exports[`newlines 4`] = `
+"foo\\n  = \\" \\"\\n\\n"
+`;
+
+exports[`opts 1`] = `
+"start\\n  = foo\\n\\nfoo = . { throw new Error(\\"Unknown rule 'foo'\\") }\\n"
+`;
+
+exports[`opts 2`] = `
+"start\\n  = \\"\`\\"\\n\\n// Unused rule\\nfoo\\n  = \\"Q\\"\\n\\n"
+`;
+
+exports[`pest 1`] = `
+"foo = {\\n  ^\\"foo\\"\\n  | \\"bar\\"\\n  | '\\\\u{00}'..'\\\\u{60}'\\n  | ^\\"baz\\"\\n}\\n\\n"
+`;
+
+exports[`prose 1`] = `
+"start\\n  = . { error(\`Can't convert prose description to peggy grammar: \\"foo\\"\`) }\\n\\n"
+`;
+
+exports[`prose 2`] = `
+"start\\n  = . { error(\`Can't convert prose description to peggy grammar: \\"foo\\nbar\\"\`) }\\n\\n"
+`;
+
+exports[`range 1`] = `
+"start\\n  = [\\\\x60-\\\\x63]\\n\\n"
+`;
+
+exports[`range 2`] = `
+"start\\n  = [\\\\x60-\\\\x63]\\n\\n"
+`;
+
+exports[`range 3`] = `
+"start\\n  = [\\\\x60-\\\\x63]\\n\\n"
+`;
+
+exports[`repetition 1`] = `
+"start\\n  = \\"b\\"*\\n\\n"
+`;
+
+exports[`repetition 10`] = `
+"start\\n  = \\"b\\"?\\n\\n"
+`;
+
+exports[`repetition 11`] = `
+"start\\n  = (\\"a\\" \\"b\\")?\\n\\n"
+`;
+
+exports[`repetition 12`] = `
+"start\\n  = (\\"a\\" / \\"b\\")?\\n\\n"
+`;
+
+exports[`repetition 13`] = `
+"start\\n  = (\\"a\\" / \\"b\\")*\\n\\n"
+`;
+
+exports[`repetition 14`] = `
+"start\\n  = some:(\\"b\\"?)|.., [ \\\\t]* \\",\\" [ \\\\t]*| {return some.filter(s => s)}\\n\\n"
+`;
+
+exports[`repetition 15`] = `
+"start\\n  = @count:(some:(\\"b\\"?)|.., [ \\\\t]* \\",\\" [ \\\\t]*| {return some.filter(s => s)}) &{ return (count.length >= 1) }\\n\\n"
+`;
+
+exports[`repetition 16`] = `
+"start\\n  = @count:(some:(\\"b\\"?)|.., [ \\\\t]* \\",\\" [ \\\\t]*| {return some.filter(s => s)}) &{ return (count.length <= 1) }\\n\\n"
+`;
+
+exports[`repetition 17`] = `
+"start\\n  = @count:(some:(\\"b\\"?)|.., [ \\\\t]* \\",\\" [ \\\\t]*| {return some.filter(s => s)}) &{ return (count.length >= 1) && (count.length <= 2) }\\n\\n"
+`;
+
+exports[`repetition 18`] = `
+"start\\n  = some:((\\"a\\" / \\"b\\")?)|.., [ \\\\t]* \\",\\" [ \\\\t]*| {return some.filter(s => s)}\\n\\n"
+`;
+
+exports[`repetition 19`] = `
+"start\\n  = @count:(some:((\\"a\\" / \\"b\\")?)|.., [ \\\\t]* \\",\\" [ \\\\t]*| {return some.filter(s => s)}) &{ return (count.length >= 1) }\\n\\n"
+`;
+
+exports[`repetition 2`] = `
+"start\\n  = \\"b\\"+\\n\\n"
+`;
+
+exports[`repetition 20`] = `
+"start\\n  = @count:(some:((\\"a\\" / \\"b\\")?)|.., [ \\\\t]* \\",\\" [ \\\\t]*| {return some.filter(s => s)}) &{ return (count.length <= 1) }\\n\\n"
+`;
+
+exports[`repetition 21`] = `
+"start\\n  = @count:(some:((\\"a\\" / \\"b\\")?)|.., [ \\\\t]* \\",\\" [ \\\\t]*| {return some.filter(s => s)}) &{ return (count.length >= 1) && (count.length <= 2) }\\n\\n"
+`;
+
+exports[`repetition 3`] = `
+"start\\n  = \\"b\\"?\\n\\n"
+`;
+
+exports[`repetition 4`] = `
+"start\\n  = \\"b\\"|..2|\\n\\n"
+`;
+
+exports[`repetition 5`] = `
+"start\\n  = \\"b\\"|1..2|\\n\\n"
+`;
+
+exports[`repetition 6`] = `
+"start\\n  = \\"b\\"\\n\\n"
+`;
+
+exports[`repetition 7`] = `
+"start\\n  = \\"b\\"\\n\\n"
+`;
+
+exports[`repetition 8`] = `
+"start\\n  = \\"b\\"|2|\\n\\n"
+`;
+
+exports[`repetition 9`] = `
+"start\\n  = \\"b\\"|2..|\\n\\n"
+`;
+
+exports[`rule name 1`] = `
+"fFfooo9_1231231\\n  = \\"\`\\"\\n\\n"
+`;
+
+exports[`rule reference 1`] = `
+"start\\n  = one\\n\\none\\n  = \\"\`\\"\\n\\n"
+`;

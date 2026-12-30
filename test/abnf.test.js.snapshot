@@ -1,0 +1,358 @@
+exports[`parseFile 1`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "ALPHA": {
+      "type": "rule",
+      "simple": true,
+      "name": "ALPHA",
+      "def": {
+        "type": "alternation",
+        "simple": false,
+        "alts": [
+          {
+            "type": "range",
+            "simple": true,
+            "base": 16,
+            "first": 65,
+            "last": 90
+          },
+          {
+            "type": "range",
+            "simple": true,
+            "base": 16,
+            "first": 97,
+            "last": 122
+          }
+        ]
+      }
+    },
+    "BIT": {
+      "type": "rule",
+      "simple": true,
+      "name": "BIT",
+      "def": {
+        "type": "alternation",
+        "simple": false,
+        "alts": [
+          {
+            "type": "caseInsensitveString",
+            "simple": true,
+            "str": "0"
+          },
+          {
+            "type": "caseInsensitveString",
+            "simple": true,
+            "str": "1"
+          }
+        ]
+      }
+    },
+    "CHAR": {
+      "type": "rule",
+      "simple": true,
+      "name": "CHAR",
+      "def": {
+        "type": "range",
+        "simple": true,
+        "base": 16,
+        "first": 1,
+        "last": 127
+      }
+    },
+    "CR": {
+      "type": "rule",
+      "simple": true,
+      "name": "CR",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": "\\r",
+        "base": 10
+      }
+    },
+    "CRLF": {
+      "type": "rule",
+      "simple": true,
+      "name": "CRLF",
+      "def": {
+        "type": "concatenation",
+        "simple": false,
+        "elements": [
+          {
+            "type": "ruleref",
+            "simple": true,
+            "name": "CR"
+          },
+          {
+            "type": "ruleref",
+            "simple": true,
+            "name": "LF"
+          }
+        ]
+      }
+    },
+    "CTL": {
+      "type": "rule",
+      "simple": true,
+      "name": "CTL",
+      "def": {
+        "type": "alternation",
+        "simple": false,
+        "alts": [
+          {
+            "type": "range",
+            "simple": true,
+            "base": 16,
+            "first": 0,
+            "last": 31
+          },
+          {
+            "type": "caseSensitveString",
+            "simple": true,
+            "str": "",
+            "base": 10
+          }
+        ]
+      }
+    },
+    "DIGIT": {
+      "type": "rule",
+      "simple": true,
+      "name": "DIGIT",
+      "def": {
+        "type": "range",
+        "simple": true,
+        "base": 16,
+        "first": 48,
+        "last": 57
+      }
+    },
+    "DQUOTE": {
+      "type": "rule",
+      "simple": true,
+      "name": "DQUOTE",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": "\\"",
+        "base": 10
+      }
+    },
+    "HEXDIG": {
+      "type": "rule",
+      "simple": true,
+      "name": "HEXDIG",
+      "def": {
+        "type": "alternation",
+        "simple": false,
+        "alts": [
+          {
+            "type": "ruleref",
+            "simple": true,
+            "name": "DIGIT"
+          },
+          {
+            "type": "caseInsensitveString",
+            "simple": true,
+            "str": "A"
+          },
+          {
+            "type": "caseInsensitveString",
+            "simple": true,
+            "str": "B"
+          },
+          {
+            "type": "caseInsensitveString",
+            "simple": true,
+            "str": "C"
+          },
+          {
+            "type": "caseInsensitveString",
+            "simple": true,
+            "str": "D"
+          },
+          {
+            "type": "caseInsensitveString",
+            "simple": true,
+            "str": "E"
+          },
+          {
+            "type": "caseInsensitveString",
+            "simple": true,
+            "str": "F"
+          }
+        ]
+      }
+    },
+    "HTAB": {
+      "type": "rule",
+      "simple": true,
+      "name": "HTAB",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": "\\t",
+        "base": 10
+      }
+    },
+    "LF": {
+      "type": "rule",
+      "simple": true,
+      "name": "LF",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": "\\n",
+        "base": 10
+      }
+    },
+    "LWSP": {
+      "type": "rule",
+      "simple": true,
+      "name": "LWSP",
+      "def": {
+        "type": "repetition",
+        "simple": true,
+        "rep": {
+          "type": "repeat",
+          "simple": true,
+          "min": 0,
+          "max": null
+        },
+        "el": {
+          "type": "group",
+          "simple": true,
+          "alt": {
+            "type": "alternation",
+            "simple": false,
+            "alts": [
+              {
+                "type": "ruleref",
+                "simple": true,
+                "name": "WSP"
+              },
+              {
+                "type": "concatenation",
+                "simple": false,
+                "elements": [
+                  {
+                    "type": "ruleref",
+                    "simple": true,
+                    "name": "CRLF"
+                  },
+                  {
+                    "type": "ruleref",
+                    "simple": true,
+                    "name": "WSP"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "OCTET": {
+      "type": "rule",
+      "simple": true,
+      "name": "OCTET",
+      "def": {
+        "type": "range",
+        "simple": true,
+        "base": 16,
+        "first": 0,
+        "last": 255
+      }
+    },
+    "SP": {
+      "type": "rule",
+      "simple": true,
+      "name": "SP",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": " ",
+        "base": 10
+      }
+    },
+    "VCHAR": {
+      "type": "rule",
+      "simple": true,
+      "name": "VCHAR",
+      "def": {
+        "type": "range",
+        "simple": true,
+        "base": 16,
+        "first": 33,
+        "last": 126
+      }
+    },
+    "WSP": {
+      "type": "rule",
+      "simple": true,
+      "name": "WSP",
+      "def": {
+        "type": "alternation",
+        "simple": false,
+        "alts": [
+          {
+            "type": "ruleref",
+            "simple": true,
+            "name": "SP"
+          },
+          {
+            "type": "ruleref",
+            "simple": true,
+            "name": "HTAB"
+          }
+        ]
+      }
+    }
+  },
+  "refs": [
+    {
+      "type": "ruleref",
+      "simple": true,
+      "name": "CR"
+    },
+    {
+      "type": "ruleref",
+      "simple": true,
+      "name": "LF"
+    },
+    {
+      "type": "ruleref",
+      "simple": true,
+      "name": "DIGIT"
+    },
+    {
+      "type": "ruleref",
+      "simple": true,
+      "name": "WSP"
+    },
+    {
+      "type": "ruleref",
+      "simple": true,
+      "name": "CRLF"
+    },
+    {
+      "type": "ruleref",
+      "simple": true,
+      "name": "WSP"
+    },
+    {
+      "type": "ruleref",
+      "simple": true,
+      "name": "SP"
+    },
+    {
+      "type": "ruleref",
+      "simple": true,
+      "name": "HTAB"
+    }
+  ],
+  "first": "ALPHA"
+}
+`;

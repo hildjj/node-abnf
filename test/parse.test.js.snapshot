@@ -1,0 +1,779 @@
+exports[`case sensitive 1`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "SENSITIVE": {
+      "type": "rule",
+      "simple": true,
+      "name": "sensitive",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": "sensitive",
+        "base": 0
+      }
+    },
+    "INSENSITIVE": {
+      "type": "rule",
+      "simple": true,
+      "name": "insensitive",
+      "def": {
+        "type": "caseInsensitveString",
+        "simple": true,
+        "str": "insensitive"
+      }
+    },
+    "DECIMAL": {
+      "type": "rule",
+      "simple": true,
+      "name": "decimal",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": "abc",
+        "base": 10
+      }
+    },
+    "DECIMALSEP": {
+      "type": "rule",
+      "simple": true,
+      "name": "decimalSep",
+      "def": {
+        "type": "concatenation",
+        "simple": false,
+        "elements": [
+          {
+            "type": "caseSensitveString",
+            "simple": true,
+            "str": "a",
+            "base": 10
+          },
+          {
+            "type": "caseSensitveString",
+            "simple": true,
+            "str": "b",
+            "base": 10
+          },
+          {
+            "type": "caseSensitveString",
+            "simple": true,
+            "str": "c",
+            "base": 10
+          }
+        ]
+      }
+    },
+    "BINARY": {
+      "type": "rule",
+      "simple": true,
+      "name": "binary",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": "abc",
+        "base": 2
+      }
+    },
+    "BINARYSEP": {
+      "type": "rule",
+      "simple": true,
+      "name": "binarySep",
+      "def": {
+        "type": "concatenation",
+        "simple": false,
+        "elements": [
+          {
+            "type": "caseSensitveString",
+            "simple": true,
+            "str": "a",
+            "base": 2
+          },
+          {
+            "type": "caseSensitveString",
+            "simple": true,
+            "str": "b",
+            "base": 2
+          },
+          {
+            "type": "caseSensitveString",
+            "simple": true,
+            "str": "c",
+            "base": 2
+          }
+        ]
+      }
+    }
+  },
+  "refs": [],
+  "first": "SENSITIVE"
+}
+`;
+
+exports[`defined as 1`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "FOO": {
+      "type": "rule",
+      "simple": true,
+      "name": "foo",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": " ",
+        "base": 10
+      }
+    }
+  },
+  "refs": [],
+  "first": "FOO"
+}
+`;
+
+exports[`defined as 2`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "F": {
+      "type": "rule",
+      "simple": true,
+      "name": "f",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": " ",
+        "base": 10
+      }
+    }
+  },
+  "refs": [],
+  "first": "F"
+}
+`;
+
+exports[`defined as 3`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "FOO": {
+      "type": "rule",
+      "simple": true,
+      "name": "foo",
+      "def": {
+        "type": "alternation",
+        "simple": false,
+        "alts": [
+          {
+            "type": "caseSensitveString",
+            "simple": true,
+            "str": "\\u0019",
+            "base": 10
+          },
+          {
+            "type": "caseSensitveString",
+            "simple": true,
+            "str": " ",
+            "base": 10
+          },
+          {
+            "type": "caseSensitveString",
+            "simple": true,
+            "str": "!",
+            "base": 10
+          },
+          {
+            "type": "alternation",
+            "simple": false,
+            "alts": [
+              {
+                "type": "caseSensitveString",
+                "simple": true,
+                "str": "\\"",
+                "base": 10
+              },
+              {
+                "type": "caseSensitveString",
+                "simple": true,
+                "str": "#",
+                "base": 10
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "simple": true,
+            "alt": {
+              "type": "alternation",
+              "simple": false,
+              "alts": [
+                {
+                  "type": "caseSensitveString",
+                  "simple": true,
+                  "str": "$",
+                  "base": 10
+                },
+                {
+                  "type": "caseSensitveString",
+                  "simple": true,
+                  "str": "%",
+                  "base": 10
+                }
+              ]
+            }
+          },
+          {
+            "type": "alternation",
+            "simple": false,
+            "alts": [
+              {
+                "type": "group",
+                "simple": true,
+                "alt": {
+                  "type": "alternation",
+                  "simple": false,
+                  "alts": [
+                    {
+                      "type": "caseSensitveString",
+                      "simple": true,
+                      "str": "&",
+                      "base": 10
+                    },
+                    {
+                      "type": "caseSensitveString",
+                      "simple": true,
+                      "str": "'",
+                      "base": 10
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "caseSensitveString",
+                "simple": true,
+                "str": "(",
+                "base": 10
+              }
+            ]
+          },
+          {
+            "type": "alternation",
+            "simple": false,
+            "alts": [
+              {
+                "type": "group",
+                "simple": true,
+                "alt": {
+                  "type": "alternation",
+                  "simple": false,
+                  "alts": [
+                    {
+                      "type": "caseSensitveString",
+                      "simple": true,
+                      "str": ")",
+                      "base": 10
+                    },
+                    {
+                      "type": "caseSensitveString",
+                      "simple": true,
+                      "str": "*",
+                      "base": 10
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "group",
+                "simple": true,
+                "alt": {
+                  "type": "alternation",
+                  "simple": false,
+                  "alts": [
+                    {
+                      "type": "caseSensitveString",
+                      "simple": true,
+                      "str": "+",
+                      "base": 10
+                    },
+                    {
+                      "type": "caseSensitveString",
+                      "simple": true,
+                      "str": ",",
+                      "base": 10
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "type": "alternation",
+            "simple": false,
+            "alts": [
+              {
+                "type": "caseSensitveString",
+                "simple": true,
+                "str": ")",
+                "base": 10
+              },
+              {
+                "type": "caseSensitveString",
+                "simple": true,
+                "str": "*",
+                "base": 10
+              },
+              {
+                "type": "group",
+                "simple": true,
+                "alt": {
+                  "type": "alternation",
+                  "simple": false,
+                  "alts": [
+                    {
+                      "type": "caseSensitveString",
+                      "simple": true,
+                      "str": "+",
+                      "base": 10
+                    },
+                    {
+                      "type": "caseSensitveString",
+                      "simple": true,
+                      "str": ",",
+                      "base": 10
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "type": "alternation",
+            "simple": false,
+            "alts": [
+              {
+                "type": "caseSensitveString",
+                "simple": true,
+                "str": ")",
+                "base": 10
+              },
+              {
+                "type": "caseSensitveString",
+                "simple": true,
+                "str": "*",
+                "base": 10
+              },
+              {
+                "type": "caseSensitveString",
+                "simple": true,
+                "str": "+",
+                "base": 10
+              },
+              {
+                "type": "group",
+                "simple": true,
+                "alt": {
+                  "type": "caseSensitveString",
+                  "simple": true,
+                  "str": ",",
+                  "base": 10
+                }
+              }
+            ]
+          },
+          {
+            "type": "alternation",
+            "simple": false,
+            "alts": [
+              {
+                "type": "caseSensitveString",
+                "simple": true,
+                "str": ")",
+                "base": 10
+              },
+              {
+                "type": "caseSensitveString",
+                "simple": true,
+                "str": "*",
+                "base": 10
+              },
+              {
+                "type": "caseSensitveString",
+                "simple": true,
+                "str": "+",
+                "base": 10
+              },
+              {
+                "type": "caseSensitveString",
+                "simple": true,
+                "str": ",",
+                "base": 10
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "refs": [],
+  "first": "FOO"
+}
+`;
+
+exports[`newlines 1`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "FOO": {
+      "type": "rule",
+      "simple": true,
+      "name": "foo",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": " ",
+        "base": 10
+      }
+    }
+  },
+  "refs": [],
+  "first": "FOO"
+}
+`;
+
+exports[`newlines 2`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "FOO": {
+      "type": "rule",
+      "simple": true,
+      "name": "foo",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": " ",
+        "base": 10
+      }
+    }
+  },
+  "refs": [],
+  "first": "FOO"
+}
+`;
+
+exports[`newlines 3`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "FOO": {
+      "type": "rule",
+      "simple": true,
+      "name": "foo",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": " ",
+        "base": 10
+      }
+    }
+  },
+  "refs": [],
+  "first": "FOO"
+}
+`;
+
+exports[`newlines 4`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "FOO": {
+      "type": "rule",
+      "simple": true,
+      "name": "foo",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": " ",
+        "base": 10
+      }
+    }
+  },
+  "refs": [],
+  "first": "FOO"
+}
+`;
+
+exports[`prose 1`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "FOO": {
+      "type": "rule",
+      "simple": true,
+      "name": "foo",
+      "def": {
+        "type": "prose",
+        "simple": false,
+        "str": "explanation"
+      }
+    }
+  },
+  "refs": [],
+  "first": "FOO"
+}
+`;
+
+exports[`prose 2`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "FOO": {
+      "type": "rule",
+      "simple": true,
+      "name": "foo",
+      "def": {
+        "type": "prose",
+        "simple": false,
+        "str": "explanation\\n on multiple\\n lines"
+      }
+    }
+  },
+  "refs": [],
+  "first": "FOO"
+}
+`;
+
+exports[`special range 1`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "HIGH": {
+      "type": "rule",
+      "simple": true,
+      "name": "high",
+      "def": {
+        "type": "alternation",
+        "simple": false,
+        "alts": [
+          {
+            "type": "range",
+            "simple": true,
+            "base": 16,
+            "first": 57344,
+            "last": 65535
+          },
+          {
+            "type": "concatenation",
+            "simple": false,
+            "elements": [
+              {
+                "type": "range",
+                "simple": true,
+                "base": 16,
+                "first": 55296,
+                "last": 56319
+              },
+              {
+                "type": "range",
+                "simple": true,
+                "base": 16,
+                "first": 56320,
+                "last": 57343
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "LOW": {
+      "type": "rule",
+      "simple": true,
+      "name": "low",
+      "def": {
+        "type": "alternation",
+        "simple": false,
+        "alts": [
+          {
+            "type": "range",
+            "simple": true,
+            "base": 16,
+            "first": 124,
+            "last": 55295
+          },
+          {
+            "type": "range",
+            "simple": true,
+            "base": 16,
+            "first": 57344,
+            "last": 65535
+          },
+          {
+            "type": "concatenation",
+            "simple": false,
+            "elements": [
+              {
+                "type": "range",
+                "simple": true,
+                "base": 16,
+                "first": 55296,
+                "last": 56319
+              },
+              {
+                "type": "range",
+                "simple": true,
+                "base": 16,
+                "first": 56320,
+                "last": 57343
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "refs": [],
+  "first": "HIGH"
+}
+`;
+
+exports[`testPeggy 1`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "FOO": {
+      "type": "rule",
+      "simple": true,
+      "name": "foo",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": " ",
+        "base": 10
+      }
+    }
+  },
+  "refs": [],
+  "first": "FOO"
+}
+`;
+
+exports[`testPeggy 2`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "FOO": {
+      "type": "rule",
+      "simple": true,
+      "name": "foo",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": " ",
+        "base": 10
+      }
+    }
+  },
+  "refs": [],
+  "first": "FOO"
+}
+`;
+
+exports[`testPeggy 3`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "FOO": {
+      "type": "rule",
+      "simple": true,
+      "name": "foo",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": " ",
+        "base": 10
+      }
+    }
+  },
+  "refs": [],
+  "first": "FOO"
+}
+`;
+
+exports[`testPeggy 4`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "FOO": {
+      "type": "rule",
+      "simple": true,
+      "name": "foo",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": " ",
+        "base": 10
+      }
+    }
+  },
+  "refs": [],
+  "first": "FOO"
+}
+`;
+
+exports[`testPeggy 5`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "FOO": {
+      "type": "rule",
+      "simple": true,
+      "name": "foo",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": " ",
+        "base": 10
+      }
+    }
+  },
+  "refs": [],
+  "first": "FOO"
+}
+`;
+
+exports[`testPeggy 6`] = `
+{
+  "type": "rules",
+  "simple": true,
+  "defs": {
+    "FOO": {
+      "type": "rule",
+      "simple": true,
+      "name": "foo",
+      "def": {
+        "type": "caseSensitveString",
+        "simple": true,
+        "str": " ",
+        "base": 10
+      }
+    }
+  },
+  "refs": [],
+  "first": "FOO"
+}
+`;
