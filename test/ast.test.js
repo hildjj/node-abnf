@@ -106,3 +106,15 @@ test("bad format", t => {
   t.assert.throws(() => new ast.Rule("foo", [], {}).toFormat(opts), check);
   t.assert.throws(() => ast.Range.escape(opts, 1));
 });
+
+test("escape every non-ASCII code point without splitting surrogate pairs", t => {
+  const literal = new ast.CaseSensitiveString("Āā😀😁\x1B\x1F", 16, {});
+  t.assert.strictEqual(
+    literal.toFormat({ format: "peggy" }),
+    '"\\u0100\\u0101\\u{1f600}\\u{1f601}\\x1b\\x1f"'
+  );
+  t.assert.strictEqual(
+    literal.toFormat({ format: "pest" }),
+    '"\\u{100}\\u{101}\\u{1f600}\\u{1f601}\\x1b\\x1f"'
+  );
+});
